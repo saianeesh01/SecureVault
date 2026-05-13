@@ -130,9 +130,9 @@ def validate_token(authorization_header: Optional[str]) -> dict:
 
     # --- Step 3: Resolve config from environment ---------------------------
     tenant_id = os.environ.get("AZURE_TENANT_ID")
-    audience = os.environ.get("FUNCTION_APP_CLIENT_ID")
+    audience = f"api://{os.environ.get('FUNCTION_APP_CLIENT_ID')}"
 
-    if not tenant_id or not audience:
+    if not tenant_id or not os.environ.get("FUNCTION_APP_CLIENT_ID"):
         logger.error(
             "AZURE_TENANT_ID or FUNCTION_APP_CLIENT_ID env vars not set"
         )
@@ -145,7 +145,7 @@ def validate_token(authorization_header: Optional[str]) -> dict:
         raise AuthError(f"Failed to fetch JWKS: {exc}", 503) from exc
 
     expected_issuer = (
-        f"https://login.microsoftonline.com/{tenant_id}/v2.0"
+        f"https://sts.windows.net/{tenant_id}/"
     )
 
     try:
