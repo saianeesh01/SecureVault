@@ -1,0 +1,54 @@
+# ============================================================
+#  SecureVault .gitignore — NO SECRETS EVER TOUCH GIT
+# ============================================================
+
+# --- Local environment & secrets --------------------------
+.env
+.env.local
+.env.*.local
+*.env
+local.settings.json          # Azure Functions local secrets file
+
+# --- Azure CLI session files ------------------------------
+.azure/
+.azurite/
+azure.err
+
+# --- Python -------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+ENV/
+env.bak/
+venv.bak/
+pip-log.txt
+pip-delete-this-directory.txt
+.eggs/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# --- Azure Functions artifacts -------------------------
+.python_packages/
+.func/
+func.log
+
+# --- Editor / OS --------------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Test output --------------------------------------
+*.log
+test_output/
